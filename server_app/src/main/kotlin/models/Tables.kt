@@ -141,7 +141,7 @@ object ActivityLog : Table("activity_log") {
 /** Crash / error reports uploaded by the app (and uncaught server errors) for developers. */
 object ErrorReports : Table("error_reports") {
     val id = varchar("id", 36)
-    val source = varchar("source", 16)
+    val reportSource = varchar("source", 16)
     val level = varchar("level", 16)
     val message = text("message")
     val stackTrace = text("stack_trace").nullable()

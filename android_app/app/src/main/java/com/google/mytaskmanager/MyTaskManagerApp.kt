@@ -37,9 +37,6 @@ class MyTaskManagerApp : Application(), Configuration.Provider {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     @Volatile private var userId: String? = null
 
-    override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
-
     override fun onCreate() {
         super.onCreate() // Hilt injects the fields above here
 
@@ -59,5 +56,9 @@ class MyTaskManagerApp : Application(), Configuration.Provider {
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()
         )
+    }
+
+    override fun getWorkManagerConfiguration(): Configuration {
+        return Configuration.Builder().setWorkerFactory(workerFactory).build()
     }
 }
